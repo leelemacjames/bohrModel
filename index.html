@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bohr's Atomic Model - Interactive Worksheet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .pedagogy-section {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .pedagogy-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .historical-box {
+            background: #fff9e6;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .historical-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .concept-box {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .concept-box h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .spectrum-diagram {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .spectral-line {
+            display: inline-block;
+            width: 15px;
+            height: 80px;
+            margin: 0 20px;
+            border-radius: 3px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .red { background: #ff0000; }
+        .cyan { background: #00ffff; }
+        .blue { background: #0000ff; }
+        .violet { background: #8000ff; }
+
+        .atom-diagram {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .orbit {
+            border: 2px dashed #667eea;
+            border-radius: 50%;
+            margin: 10px auto;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-1 { width: 100px; height: 100px; }
+        .orbit-2 { width: 180px; height: 180px; }
+        .orbit-3 { width: 260px; height: 260px; }
+
+        .nucleus {
+            width: 20px;
+            height: 20px;
+            background: #ff5252;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .electron {
+            width: 10px;
+            height: 10px;
+            background: #2196f3;
+            border-radius: 50%;
+        }
+
+        .formula-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3em;
+        }
+
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+
+        .question-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .question-number {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .sub-part {
+            margin: 15px 0;
+            padding-left: 20px;
+            border-left: 3px solid #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .hint-btn {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .hint-btn:hover {
+            background: #ffb300;
+            transform: translateY(-2px);
+        }
+
+        .solution-btn {
+            background: #667eea;
+            color: white;
+        }
+
+        .solution-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .hint-box, .solution-box {
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 8px;
+            display: none;
+            animation: slideDown 0.4s ease;
+        }
+
+        .hint-box {
+            background: #fff9e6;
+            border-left: 4px solid #ffc107;
+        }
+
+        .solution-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+        }
+
+        .hint-box.show, .solution-box.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step {
+            margin: 15px 0;
+        }
+
+        .step-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .derivation {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .answer-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .key-concept {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .key-concept h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .checkpoint {
+            background: #ffebee;
+            border: 3px solid #f44336;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .checkpoint h3 {
+            color: #c62828;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        sup {
+            font-size: 0.8em;
+            vertical-align: super;
+        }
+
+        sub {
+            font-size: 0.8em;
+            vertical-align: sub;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⚛️ Bohr's Atomic Model</h1>
+        <p class="subtitle">Unraveling the Mystery of Atomic Spectra</p>
+
+        <!-- Historical Context -->
+        <div class="pedagogy-section">
+            <h2>🕰️ Historical Context: The Crisis in Physics</h2>
+            
+            <div class="historical-box">
+                <h3>The Problem: Discrete Spectral Lines</h3>
+                <p>By the early 20th century, physicists had observed something puzzling: when atoms were heated or energized, they emitted light only at <strong>specific wavelengths</strong>, not a continuous spectrum.</p>
+                
+                <div class="spectrum-diagram">
+                    <p style="color: white; margin-bottom: 20px;"><strong>Hydrogen Emission Spectrum</strong></p>
+                    <div style="display: flex; justify-content: center; align-items: center;">
+                        <span class="spectral-line red"></span>
+                        <span class="spectral-line cyan"></span>
+                        <span class="spectral-line blue"></span>
+                        <span class="spectral-line violet"></span>
+                    </div>
+                    <p style="color: #aaa; margin-top: 20px; font-size: 0.9em;">
+                        656 nm (red) | 486 nm (cyan) | 434 nm (blue) | 410 nm (violet)
+                    </p>
+                </div>
+
+                <div class="note">
+                    <strong>Why was this a problem?</strong>
+                    <ul>
+                        <li>Classical physics predicted atoms should emit a <strong>continuous spectrum</strong></li>
+                        <li>Instead, only specific, discrete wavelengths appeared</li>
+                        <li><strong>Rydberg's formula</strong> (1888) could predict these wavelengths mathematically, but offered no physical explanation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h3>The Rydberg Formula (Empirical)</h3>
+                <div class="formula-box">
+                    <p>1/λ = R<sub>H</sub>(1/n₁² - 1/n₂²)</p>
+                </div>
+                <p>Where:</p>
+                <ul>
+                    <li>λ = wavelength of emitted light</li>
+                    <li>R<sub>H</sub> = Rydberg constant ≈ 1.097 × 10⁷ m⁻¹</li>
+                    <li>n₁, n₂ = integers (n₂ > n₁)</li>
+                </ul>
+                <div class="warning">
+                    <strong>The mystery:</strong> Why do only integer values work? What do these numbers represent physically?
+                </div>
+            </div>
+        </div>
+
+        <!-- Spectral Lines Explained -->
+        <div class="pedagogy-section">
+            <h2>🌈 Understanding Spectral Lines</h2>
+            
+            <div class="concept-box">
+                <h3>What ARE Spectral Lines?</h3>
+                <p>Spectral lines are specific wavelengths of light emitted (or absorbed) by atoms. They're like "fingerprints" unique to each element.</p>
+                
+                <table style="margin-top: 15px;">
+                    <tr>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>How it appears</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Emission spectrum</strong></td>
+                        <td>Bright lines on dark background</td>
+                        <td>When atoms emit light (e.g., heated gas)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Absorption spectrum</strong></td>
+                        <td>Dark lines on bright background</td>
+                        <td>When white light passes through cool gas</td>
+                    </tr>
+                </table>
+
+                <div class="note">
+                    <strong>Key observation:</strong> The same wavelengths appear as bright lines in emission and dark lines in absorption for the same element. This suggests these wavelengths represent fundamental properties of the atom.
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h3>Hydrogen Spectral Series</h3>
+                <ul>
+                    <li><strong>Lyman series</strong> (UV): Transitions to n = 1</li>
+                    <li><strong>Balmer series</strong> (visible): Transitions to n = 2</li>
+                    <li><strong>Paschen series</strong> (IR): Transitions to n = 3</li>
+                    <li><strong>Brackett series</strong> (IR): Transitions to n = 4</li>
+                </ul>
+                <p style="margin-top: 15px;">Each series represents electrons falling to a specific energy level, releasing photons of specific energies.</p>
+            </div>
+        </div>
+
+        <!-- Angular Momentum Section -->
+        <div class="pedagogy-section">
+            <h2>🔄 Angular Momentum and Quantization</h2>
+            
+            <div class="concept-box">
+                <h3>What is Angular Momentum?</h3>
+                <p>Angular momentum is the rotational equivalent of linear momentum. For an object in circular motion:</p>
+                
+                <div class="formula-box">
+                    <p><span class="math">L</span> = <span class="math">mvr</span></p>
+                </div>
+
+                <p>Where:</p>
+                <ul>
+                    <li><span class="math">L</span> = angular momentum</li>
+                    <li><span class="math">m</span> = mass</li>
+                    <li><span class="math">v</span> = velocity</li>
+                    <li><span class="math">r</span> = radius of circular path</li>
+                </ul>
+            </div>
+
+            <div class="key-concept">
+                <h4>🔑 Bohr's Revolutionary Idea: Quantized Angular Momentum</h4>
+                <p>Bohr proposed that angular momentum is <strong>quantized</strong> - it can only take specific discrete values:</p>
+                
+                <div class="formula-box" style="background: #fff3cd; border-color: #ffc107;">
+                    <p><span class="math">L</span> = <span class="math">n</span>ℏ = <span class="math">n</span> · h/(2π)</p>
+                </div>
+
+                <p style="margin-top: 15px;">Where:</p>
+                <ul>
+                    <li><span class="math">n</span> = 1, 2, 3, 4, ... (positive integers only!)</li>
+                    <li>ℏ = h/(2π) (called "h-bar")</li>
+                    <li>h = Planck's constant = 6.626 × 10⁻³⁴ J·s</li>
+                </ul>
+
+                <div class="warning" style="margin-top: 15px;">
+                    <strong>This was radical!</strong> Classical physics allowed any value of angular momentum. Bohr said: "No, only integer multiples of ℏ are allowed."
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h3>Physical Interpretation</h3>
+                <p>Why would angular momentum be quantized? Bohr combined two revolutionary ideas:</p>
+                
+                <ol>
+                    <li><strong>De Broglie's wave-particle duality:</strong> Particles (like electrons) also behave as waves with wavelength λ = h/p</li>
+                    <li><strong>Standing wave condition:</strong> For a stable orbit, the electron wave must "fit" perfectly around the nucleus</li>
+                </ol>
+
+                <div class="atom-diagram">
+                    <p><strong>Standing Wave Condition</strong></p>
+                    <p style="margin: 10px 0; font-size: 0.95em;">The circumference must equal a whole number of wavelengths:</p>
+                    <div class="formula-box" style="background: white; margin: 15px auto; max-width: 300px;">
+                        2π<span class="math">r</span> = <span class="math">n</span>λ
+                    </div>
+                    <p style="font-size: 0.9em; color: #666; margin-top: 10px;">
+                        This is like how a guitar string only produces certain notes - only wavelengths that "fit" can exist!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- De Broglie Hypothesis -->
+        <div class="pedagogy-section">
+            <h2>🌊 The De Broglie Hypothesis</h2>
+            
+            <div class="key-concept">
+                <h4>Wave-Particle Duality</h4>
+                <p><strong>Louis de Broglie (1924):</strong> If light can behave as both waves and particles (Einstein's photons), then perhaps particles can behave as waves!</p>
+                
+                <div class="formula-box">
+                    <p>λ = h/p</p>
+                </div>
+
+                <p style="margin-top: 15px;">Where:</p>
+                <ul>
+                    <li>λ = wavelength associated with the particle</li>
+                    <li>h = Planck's constant</li>
+                    <li>p = momentum = <span class="math">mv</span></li>
+                </ul>
+
+                <div class="note" style="margin-top: 15px;">
+                    <strong>Examples:</strong>
+                    <ul>
+                        <li>Large objects (like baseballs): λ is incredibly tiny - wave behavior not noticeable</li>
+                        <li>Small particles (like electrons): λ is comparable to atomic sizes - wave behavior is important!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h3>For an Electron in an Atom</h3>
+                <p>Combining De Broglie's hypothesis with circular motion:</p>
+                
+                <div class="derivation">
+                    <p>Momentum: <span class="math">p</span> = <span class="math">mv</span></p>
+                    <p>De Broglie wavelength: λ = h/(<span class="math">mv</span>)</p>
+                    <br>
+                    <p>Standing wave condition: 2π<span class="math">r</span> = <span class="math">n</span>λ</p>
+                    <p>Substitute λ: 2π<span class="math">r</span> = <span class="math">n</span> · h/(<span class="math">mv</span>)</p>
+                    <br>
+                    <p><strong>Rearrange:</strong> <span class="math">mvr</span> = <span class="math">n</span>h/(2π)</p>
+                </div>
+
+                <div class="answer-box">
+                    This is the quantization of angular momentum! The "allowed orbits" are those where the electron wave forms a standing wave pattern.
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Worksheet -->
+        <div class="pedagogy-section">
+            <h2>📝 Deriving the Bohr Model</h2>
+            <p>Now you'll follow Bohr's reasoning step by step to derive his model and explain atomic spectra.</p>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card">
+            <span class="question-number">Question 1</span>
+            <div class="question-text">
+                <p>Consider the electron as a particle of mass <span class="math">m</span> and charge <span class="math">e</span> that orbits a proton in a circular orbit of radius <span class="math">r</span> with speed <span class="math">v</span>.</p>
+                <br>
+                <p><strong>Bohr's assumption:</strong> We can also consider the electron to be a wave, and the orbit must be such that the electron forms a <strong>stationary wave</strong> around the proton. This means the circumference of the orbit must be an integer multiple of the wavelength.</p>
+                <br>
+                <p>Starting from this assumption, <strong>show that</strong>:</p>
+                <div class="formula-box">
+                    <p><span class="math">mvr</span> = <span class="math">n</span>h/(2π)</p>
+                </div>
+                <p>where <span class="math">n</span> is an integer number.</p>
+            </div>
+
+            <div class="button-group">
+                <button class="hint-btn" onclick="toggleHint(1)">💡 Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(1)">📝 Show Solution</button>
+            </div>
+
+            <div class="hint-box" id="hint-1">
+                <strong>💡 Strategy:</strong>
+                <ol>
+                    <li>Write the standing wave condition: circumference = <span class="math">n</span> × wavelength</li>
+                    <li>Express circumference in terms of <span class="math">r</span></li>
+                    <li>Use De Broglie's relation: λ = h/(<span class="math">mv</span>)</li>
+                    <li>Substitute and rearrange</li>
+                </ol>
+            </div>
+
+            <div class="solution-box" id="solution-1">
+                <div class="step">
+                    <div class="step-label">Step 1: Standing Wave Condition</div>
+                    <div class="derivation">
+                        <p>For a stationary wave, the circumference must equal an integer number of wavelengths:</p>
+                        <p style="margin-top: 10px;"><strong>2π<span class="math">r</span> = <span class="math">n</span>λ</strong></p>
+                        <p style="font-size: 0.9em; color: #666;">where <span class="math">n</span> = 1, 2, 3, ...</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-label">Step 2: Apply De Broglie Relation</div>
+                    <div class="derivation">
+                        <p>The De Broglie wavelength of the electron is:</p>
+                        <p style="margin-top: 10px;">λ = h/p = h/(<span class="math">mv</span>)</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-label">Step 3: Substitute and Rearrange</div>
+                    <div class="derivation">
+                        <p>Substituting λ into the standing wave condition:</p>
+                        <p style="margin-top: 10px;">2π<span class="math">r</span> = <span class="math">n</span> · [h/(<span class="math">mv</span>)]</p>
+                        <br>
+                        <p>Multiply both sides by <span class="math">mv</span>:</p>
+                        <p style="margin-top: 10px;">2π<span class="math">mvr</span> = <span class="math">n</span>h</p>
+                        <br>
+                        <p>Divide both sides by 2π:</p>
+                        <p style="margin-top: 10px;"><strong><span class="math">mvr</span> = <span class="math">n</span>h/(2π)</strong> ✓</p>
+                    </div>
+                </div>
+
+                <div class="answer-box">
+                    This shows that angular momentum <span class="math">L</span> = <span class="math">mvr</span> is quantized in units of h/(2π) = ℏ.
+                </div>
+
+                <div class="note">
+                    <strong>Physical meaning:</strong> The electron can only exist in orbits where its matter wave forms a perfect standing wave pattern. This naturally restricts the possible orbits to discrete values!
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card">
+            <span class="question-number">Question 2</span>
+            <div class="question-text">
+                <p>Now let's think about the electron as a particle in uniform circular motion around the proton. The only force acting on the electron is the electrical force between it and the proton.</p>
+            </div>
+
+            <div class="sub-part">
+                <strong>(a)</strong> If <span class="math">k</span> is Coulomb's constant, <span class="math">r</span> is the radius of the orbit, and the electrical charge of both proton and electron is <span class="math">e</span> (not minding the sign), use Coulomb's law and write an expression for the electrical force acting on the electron.
+            </div>
+
+            <div class="sub-part">
+                <strong>(b)</strong> Recall what you know of uniform circular motion and write an expression for the centripetal force of the electron in terms of <span class="math">m</span> (its mass), <span class="math">v</span> (its speed), and <span class="math">r</span>.
+            </div>
+
+            <div class="sub-part">
+                <strong>(c)</strong> Since the only force acting on the electron is the electrical one, it must equal the centripetal force. Use this fact together with the equation from Question 1 to show that:
+                <div class="formula-box">
+                    <p><span class="math">r</span> = C₁ · <span class="math">n</span>²</p>
+                </div>
+                <p>where C₁ is a constant that depends on <span class="math">m</span>, <span class="math">k</span>, <span class="math">e</span>, and <span class="math">h</span>. Constant C₁ is known as <strong>Bohr's radius</strong>.</p>
+            </div>
+
+            <div class="button-group">
+                <button class="hint-btn" onclick="toggleHint(2)">💡 Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(2)">📝 Show Solution</button>
+            </div>
+
+            <div class="hint-box" id="hint-2">
+                <strong>💡 Key formulas:</strong>
+                <ul>
+                    <li><strong>(a)</strong> Coulomb's law: F = k|q₁q₂|/r²</li>
+                    <li><strong>(b)</strong> Centripetal force: F = mv²/r</li>
+                    <li><strong>(c)</strong> From Q1: mvr = nh/(2π), so v = nh/(2πmr)</li>
+                </ul>
+            </div>
+
+            <div class="solution-box" id="solution-2">
+                <div class="step">
+                    <div class="step-label">Part (a): Electrical Force</div>
+                    <div class="derivation">
+                        <p>Using Coulomb's law with charges +e (proton) and -e (electron):</p>
+                        <br>
+                        <p><strong>F<sub>electric</sub> = ke²/r²</strong></p>
+                    </div>
+                    <div class="answer-box">
+                        The electrical force is F = ke²/r²
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-label">Part (b): Centripetal Force</div>
+                    <div class="derivation">
+                        <p>For circular motion, the centripetal acceleration is a = v²/r</p>
+                        <p>Using Newton's second law (F = ma):</p>
+                        <br>
+                        <p><strong>F<sub>centripetal</sub> = mv²/r</strong></p>
+                    </div>
+                    <div class="answer-box">
+                        The centripetal force is F = mv²/r
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-label">Part (c): Derive r = C₁n²</div>
+                    <div class="derivation">
+                        <p><strong>Step 1:</strong> Set electrical force equal to centripetal force:</p>
+                        <p style="margin-top: 10px;">ke²/r² = mv²/r</p>
+                        <br>
+                        <p>Simplify by multiplying both sides by r:</p>
+                        <p style="margin-top: 10px;">ke²/r = mv²</p>
+                        <br>
+                        <p><strong>Step 2:</strong> From Question 1, we have mvr = nh/(2π)</p>
+                        <p>Solving for v: v = nh/(2πmr)</p>
+                        <br>
+                        <p><strong>Step 3:</strong> Substitute v² into the force equation:</p>
+                        <p style="margin-top: 10px;">ke²/r = m[nh/(2πmr)]²</p>
+                        <br>
+                        <p style="margin-top: 10px;">ke²/r = m · n²h²/(4π²m²r²)</p>
+                        <br>
+                        <p style="margin-top: 10px;">ke²/r = n²h²/(4π²mr²)</p>
+                        <br>
+                        <p><strong>Step 4:</strong> Multiply both sides by r²:</p>
+                        <p style="margin-top: 10px;">ke²r = n²h²/(4π²m)</p>
+                        <br>
+                        <p><strong>Step 5:</strong> Solve for r:</p>
+                        <p style="margin-top: 10px;">r = [h²/(4π²mke²)] · n²</p>
+                        <br>
+                        <p><strong>r = C₁ · n²</strong></p>
+                        <br>
+                        <p>where C₁ = h²/(4π²mke²)</p>
+                    </div>
+                </div>
+
+                <div class="answer-box">
+                    <strong>Result:</strong> r = C₁n² where C₁ = h²/(4π²mke²)
+                    <br><br>
+                    <strong>Bohr radius:</strong> For hydrogen, C₁ ≈ 0.529 × 10⁻¹⁰ m = 0.529 Å
+                </div>
+
+                <div class="key-concept">
+                    <h4>🎯 What This Means</h4>
+                    <ul>
+                        <li>The allowed orbital radii are <strong>quantized</strong>: r₁, r₂ = 4r₁, r₃ = 9r₁, r₄ = 16r₁, ...</li>
+                        <li>Orbits get larger as n² (not linearly!)</li>
+                        <li>The smallest orbit (n=1) is the "ground state" with radius ≈ 0.53 Å</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checkpoint -->
+        <div class="checkpoint">
+            <h3>🎯 Checkpoint: Why Are We Doing This?</h3>
+            <p>We want to explain the <strong>emission spectrum</strong> of atoms. Since this spectrum is discrete (only has specific values - only emits specific colors), it should mean that the electron energy can only take certain values.</p>
+            <br>
+            <p><strong>So... let's examine the energy of the electron with what we've already learned.</strong></p>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+            <span class="question-number">Question 3</span>
+            <div class="question-text">
+                <p>The energy of the electron (kinetic + electrical potential) can be written as:</p>
+                <div class="formula-box">
+                    <p>E = ½mv² - ke²/r</p>
+                </div>
+                <p>Use the fact that mv²/r = ke²/r² to show that:</p>
+                <div class="formula-box">
+                    <p>E = -ke²/(2r)</p>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="hint-btn" onclick="toggleHint(3)">💡 Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(3)">📝 Show Solution</button>
+            </div>
+
+            <div class="hint-box" id="hint-3">
+                <strong>💡 Strategy:</strong>
+                <p>From mv²/r = ke²/r², you can find mv² in terms of ke²/r. Then substitute this into the kinetic energy term.</p>
+            </div>
+
+            <div class="solution-box" id="solution-3">
+                <div class="step">
+                    <div class="step-label">Starting Point</div>
+                    <div class="derivation">
+                        <p>Total energy: E = ½mv² - ke²/r</p>
+                        <br>
+                        <p>From the force balance (Question 2): mv²/r = ke²/r²</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-label">Express Kinetic Energy</div>
+                    <div class="derivation">
+                        <p>Multiply both sides of mv²/r = ke²/r² by r:</p>
+                        <p style="margin-top: 10px;">mv² = ke²/r</p>
+                        <br>
+                        <p>Therefore, the kinetic energy is:</p>
+                        <p style="margin-top: 10px;">½mv² = ke²/(2r)</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-label">Calculate Total Energy</div>
+                    <div class="derivation">
+                        <p>Substitute into the energy equation:</p>
+                        <br>
+                        <p>E = ½mv² - ke²/r</p>
+                        <br>
+                        <p>E = ke²/(2r) - ke²/r</p>
+                        <br>
+                        <p>E = ke²/(2r) - 2ke²/(2r)</p>
+                        <br>
+                        <p><strong>E = -ke²/(2r)</strong> ✓</p>
+                    </div>
+                </div>
+
+                <div class="answer-box">
+                    The total energy is E = -ke²/(2r)
+                </div>
+
+                <div class="note">
+                    <strong>Why is energy negative?</strong>
+                    <ul>
+                        <li>Negative energy means the electron is <strong>bound</strong> to the nucleus</li>
+                        <li>Zero energy would mean the electron is just barely free (at infinite distance)</li>
+                        <li>The more negative the energy, the more tightly bound the electron</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+            <span class="question-number">Question 4</span>
+            <div class="question-text">
+                <p>Use your previous answer together with the fact that r = C₁ · n² to show that:</p>
+                <div class="formula-box">
+                    <p>E = -C₂/n²</p>
+                </div>
+                <p>where C₂ is a constant that depends on the same things as C₁.</p>
+            </div>
+
+            <div class="button-group">
+                <button class="hint-btn" onclick="toggleHint(4)">💡 Show Hint</button>
+                <button class="solution-btn" onclick="toggleSolution(4)">📝 Show Solution</button>
+            </div>
+
+            <div class="hint-box" id="hint-4">
+                <strong>💡 Simple substitution:</strong>
+                <p>From Q3: E = -ke²/(2r)</p>
+                <p>From Q2: r = C₁n²</p>
+                <p>Substitute r and identify the constant.</p>
+            </div>
+
+            <div class="solution-box" id="solution-4">
+                <div class="step">
+                    <div class="step-label">Substitution</div>
+                    <div class="derivation">
+                        <p>From Question 3: E = -ke²/(2r)</p>
+                        <br>
+                        <p>From Question 2: r = C₁n²</p>
+                        <br>
+                        <p>Substitute r into the energy equation:</p>
+                        <p style="margin-top: 10px;">E = -ke²/(2C₁n²)</p>
+                        <br>
+                        <p>E = -[ke²/(2C₁)] · (1/n²)</p>
+                        <br>
+                        <p><strong>E = -C₂/n²</strong></p>
+                        <br>
+                        <p>where C₂ = ke²/(2C₁)</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-label">Calculating C₂</div>
+                    <div class="derivation">
+                        <p>Since C₁ = h²/(4π²mke²), we have:</p>
+                        <br>
+                        <p>C₂ = ke²/(2C₁) = ke² / [2 · h²/(4π²mke²)]</p>
+                        <br>
+                        <p>C₂ = ke² · 4π²mke²/(2h²)</p>
+                        <br>
+                        <p>C₂ = 2π²mk²e⁴/h²</p>
+                    </div>
+                </div>
+
+                <div class="answer-box">
+                    <strong>Result:</strong> E<sub>n</sub> = -C₂/n² where n = 1, 2, 3, ...
+                    <br><br>
+                    For hydrogen: C₂ = 13.6 eV
+                </div>
+
+                <div class="key-concept">
+                    <h4>🎉 Congratulations!</h4>
+                    <p>You have just proven that the energy of an electron inside an atom is <strong>quantized</strong>!</p>
+                    <br>
+                    <p>An electron can only have specific values for its energy when inside an atom.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results and Implications -->
+        <div class="pedagogy-section">
+            <h2>🎊 The Power of the Bohr Model</h2>
+            
+            <div class="key-concept">
+                <h4>Energy Levels in Hydrogen</h4>
+                <p>For hydrogen, C₂ = 13.6 eV, so the allowed energy levels are:</p>
+                
+                <table style="margin-top: 15px;">
+                    <tr>
+                        <th>n</th>
+                        <th>E<sub>n</sub> (eV)</th>
+                        <th>Name</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>-13.6</td>
+                        <td>Ground state</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>-3.4</td>
+                        <td>First excited state</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>-1.51</td>
+                        <td>Second excited state</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>-0.85</td>
+                        <td>Third excited state</td>
+                    </tr>
+                    <tr>
+                        <td>∞</td>
+                        <td>0</td>
+                        <td>Ionization (free electron)</td>
+                    </tr>
+                </table>
+
+                <div class="note" style="margin-top: 15px;">
+                    <strong>The electron can NEVER have energies between these values!</strong> It's like a staircase - you can stand on step 1 or step 2, but not in between.
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h3>Explaining Spectral Lines</h3>
+                <p>When an electron transitions from a higher energy level (n₂) to a lower one (n₁), it emits a photon with energy:</p>
+                
+                <div class="formula-box">
+                    <p>E<sub>photon</sub> = E<sub>n₂</sub> - E<sub>n₁</sub> = C₂(1/n₁² - 1/n₂²)</p>
+                </div>
+
+                <p style="margin-top: 15px;">Since photon energy E = hf = hc/λ, we get:</p>
+
+                <div class="formula-box">
+                    <p>1/λ = (C₂/hc)(1/n₁² - 1/n₂²)</p>
+                </div>
+
+                <div class="answer-box" style="margin-top: 15px;">
+                    <strong>This is exactly the Rydberg formula!</strong>
+                    <br><br>
+                    Bohr's model provides the physical explanation: The mysterious integers n₁ and n₂ are the <strong>quantum numbers</strong> labeling the electron's energy levels!
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h3>Spectral Series Explained</h3>
+                <ul>
+                    <li><strong>Lyman series</strong> (UV): n₂ → n₁ = 1 (electron falls to ground state)</li>
+                    <li><strong>Balmer series</strong> (visible): n₂ → n₁ = 2 (the visible lines we see!)</li>
+                    <li><strong>Paschen series</strong> (IR): n₂ → n₁ = 3</li>
+                </ul>
+
+                <div class="spectrum-diagram" style="margin-top: 20px;">
+                    <p style="color: white;"><strong>Balmer Series (visible hydrogen lines)</strong></p>
+                    <p style="color: #aaa; font-size: 0.9em; margin: 10px 0;">n = 3→2, 4→2, 5→2, 6→2</p>
+                    <div style="display: flex; justify-content: center; align-items: center;">
+                        <span class="spectral-line red"></span>
+                        <span class="spectral-line cyan"></span>
+                        <span class="spectral-line blue"></span>
+                        <span class="spectral-line violet"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="historical-box">
+                <h3>⚡ The Impact</h3>
+                <p><strong>Bohr's model (1913) was revolutionary because it:</strong></p>
+                <ul>
+                    <li>Explained why atomic spectra are discrete</li>
+                    <li>Derived the Rydberg formula from first principles</li>
+                    <li>Introduced the concept of <strong>quantum numbers</strong></li>
+                    <li>Showed that classical physics fails at atomic scales</li>
+                    <li>Paved the way for quantum mechanics</li>
+                </ul>
+
+                <div class="warning" style="margin-top: 15px;">
+                    <strong>Important:</strong> The Bohr model works perfectly for hydrogen but fails for multi-electron atoms. It was superseded by the full quantum mechanical treatment (Schrödinger equation), but remains a brilliant stepping stone in our understanding of atoms!
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="pedagogy-section">
+            <h2>🎓 Key Takeaways</h2>
+            
+            <div class="key-concept">
+                <h4>What We've Learned:</h4>
+                <ol>
+                    <li><strong>Wave-particle duality:</strong> Electrons behave as both particles and waves</li>
+                    <li><strong>Standing wave condition:</strong> Only certain orbits allow standing wave patterns</li>
+                    <li><strong>Quantized angular momentum:</strong> L = nℏ (not any value!)</li>
+                    <li><strong>Quantized radii:</strong> r = C₁n² (orbits come in discrete sizes)</li>
+                    <li><strong>Quantized energy:</strong> E = -C₂/n² (energy levels are discrete)</li>
+                    <li><strong>Spectral lines:</strong> Result from electron transitions between energy levels</li>
+                </ol>
+            </div>
+
+            <div class="concept-box">
+                <h3>The Fundamental Insight</h3>
+                <div class="answer-box">
+                    <strong>Quantization is not imposed artificially - it emerges naturally from requiring the electron to be a stable standing wave!</strong>
+                    <br><br>
+                    This was one of the first glimpses into the quantum nature of our universe.
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="https://special-relativity-starters.vercel.app/">← Physics Resources</a>
+        </div>
+    </div>
+
+    <script>
+        function toggleHint(num) {
+            const hint = document.getElementById(`hint-${num}`);
+            hint.classList.toggle('show');
+        }
+
+        function toggleSolution(num) {
+            const solution = document.getElementById(`solution-${num}`);
+            solution.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
